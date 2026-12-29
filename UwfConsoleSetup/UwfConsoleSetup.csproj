@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\UwfConsole\app.ico</ApplicationIcon>
+    <AssemblyName>UwfConsoleSetup</AssemblyName>
+    <RootNamespace>UwfConsoleSetup</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+    <Version>2.2.0</Version>
+    <AssemblyTitle>UWF 系统保护控制台 安装程序</AssemblyTitle>
+    <Product>UWF 系统保护控制台</Product>
+    <Company>UwfConsole</Company>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 安装包内置主程序与说明，发布后为单个 Setup exe -->
+    <EmbeddedResource Include="..\UwfConsole\publish\UwfConsole.exe" LogicalName="payload.UwfConsole.exe" />
+    <EmbeddedResource Include="..\UwfConsole\README.md" LogicalName="payload.README.md" />
+  </ItemGroup>
+
+</Project>

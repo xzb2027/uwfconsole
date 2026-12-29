@@ -1,0 +1,20 @@
+hit:next at=(1528,1244) expect=next got=next OK
+hit:close at=(1694,62) expect=close got=close OK
+hit:path at=(1112,402) expect=path got=path OK
+hit:browse at=(1568,402) expect=browse got=browse OK
+click:next page=0->1 OK
+click:page3rows toggled=8 missed=0 OK
+hit:all at=(632,398) expect=all got=all OK
+hit:none at=(856,398) expect=none got=none OK
+hit:back at=(1228,1244) expect=back got=back OK
+click:none selected=0 OK
+click:all selected=6 OK
+click:back page=2->1 OK
+click:page1rows flipped=4/4 OK
+click:step0 page=1->0 OK
+click:step1 page=2->1 OK
+wheel scroll=58 OK
+hit:open at=(1528,1244) expect=open got=open OK
+hit:log(失败态) at=(1228,1244) expect=log got=log OK
+click:close injected
+click:close result=OK（窗口真的关了）

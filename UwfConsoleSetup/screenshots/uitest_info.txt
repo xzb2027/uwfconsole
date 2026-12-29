@@ -1,0 +1,5 @@
+dpi=192 scale=2 bounds={X=560,Y=192,Width=1760,Height=1320} client={Width=1760, Height=1320} screen={X=0,Y=0,Width=2880,Height=1800} bmp=1760x1320
+dpi=192 scale=2 bounds={X=560,Y=192,Width=1760,Height=1320} client={Width=1760, Height=1320} screen={X=0,Y=0,Width=2880,Height=1800} bmp=1760x1320
+dpi=192 scale=2 bounds={X=560,Y=192,Width=1760,Height=1320} client={Width=1760, Height=1320} screen={X=0,Y=0,Width=2880,Height=1800} bmp=1760x1320
+dpi=192 scale=2 bounds={X=560,Y=192,Width=1760,Height=1320} client={Width=1760, Height=1320} screen={X=0,Y=0,Width=2880,Height=1800} bmp=1760x1320
+dpi=192 scale=2 bounds={X=560,Y=192,Width=1760,Height=1320} client={Width=1760, Height=1320} screen={X=0,Y=0,Width=2880,Height=1800} bmp=1760x1320

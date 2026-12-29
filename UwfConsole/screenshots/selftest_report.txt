@@ -1,0 +1,79 @@
+uwfconsole selftest start 2026-12-18 18:40:37
+exe=C:\Program Files\UwfConsole\UwfConsole.exe
+elevated=True
+PASS running as administrator
+cli exit=-2147023728 firstLine=统一写入筛选器配置实用工具版本 10.0.26100
+PASS uwfmgr help readable | len=652
+=== snapshot [initial] ===
+Filter: current=False next=False
+Servicing: current=False next=False
+OverlayConfig: curType=0 curMax=1024 nextType=0 nextMax=1024
+OverlayUsage: consumption=0 available=0 warn=512 crit=1024
+Volume: drive='C:' name='Volume{example-volume-guid}' cli='C:' current=False next=False
+Pending(0): 
+--- write test: autostart scheduled task ---
+autostart baseline exists=False
+autostart enable ok=True output=成功: 成功创建计划任务 "UWF Console Autostart"。
+PASS autostart task created
+PASS autostart task query returns exists
+autostart registered command=C:\Program Files\UwfConsole\UwfConsole.exe
+PASS autostart task points to UwfConsole exe
+autostart disable ok=True output=成功: 计划的任务 "UWF Console Autostart" 被成功删除。
+PASS autostart task removed
+--- write test: file exclusion add + undo pending ---
+add exit=0 (0) output=统一写入筛选器配置实用工具版本 10.0.26100  | 版权所有 (c) Microsoft Corporation。保留所有权利。  |   | ** 将为下次会话禁用统一写入筛选器 (UWF)**  | 在启用 UWF 后，文件/文件夹“C:\__UwfConsoleSelfTest__\data”将被排除在保护范围之外。
+PASS file add-exclusion exit 0
+PASS test exclusion visible as pending (next only)
+PASS pending changes reported after add | count=1
+undo commands: uwfmgr file remove-exclusion C:\__UwfConsoleSelfTest__\data
+undo cmd uwfmgr file remove-exclusion C:\__UwfConsoleSelfTest__\data exit=0 output=统一写入筛选器配置实用工具版本 10.0.26100  | 版权所有 (c) Microsoft Corporation。保留所有权利。  |   | 在系统重新启动后，文件/文件夹“C:\__UwfConsoleSelfTest__\data”不会被排除。
+PASS undo commands exit 0
+PASS test exclusion gone after undo
+PASS no pending changes after undo | count=0
+--- write test: toggle protection (pending only) + lamp semantics + undo ---
+PASS baseline filter is currently off
+PASS C: volume visible to WMI
+toggle-on commands: uwfmgr volume protect C: ; uwfmgr filter enable
+PASS toggle-on produces commands
+$ uwfmgr volume protect C: -> exit=0 (0) output=统一写入筛选器配置实用工具版本 10.0.26100  | 版权所有 (c) Microsoft Corporation。保留所有权利。  |   | 在启用 UWF 后，卷 C: 将受统一写入筛选器保护。
+$ uwfmgr filter enable -> exit=0 (0) output=统一写入筛选器配置实用工具版本 10.0.26100  | 版权所有 (c) Microsoft Corporation。保留所有权利。  |   | 统一写入筛选器将在系统重新启动后启用。
+PASS toggle-on commands exit 0
+=== snapshot [after-toggle-on] ===
+Filter: current=False next=True
+Servicing: current=False next=False
+OverlayConfig: curType=0 curMax=1024 nextType=0 nextMax=1024
+OverlayUsage: consumption=0 available=0 warn=512 crit=1024
+Volume: drive='C:' name='Volume{example-volume-guid}' cli='C:' current=False next=True
+Pending(2): 筛选器：等待重启后启用 || C: 卷：等待重启后设为受保护
+PASS filter: current=false next=true (pending)
+PASS C: current=false next=true (pending)
+PASS lamp semantics: IsProtectedNow=false while pending (lamp stays red)
+PASS lamp semantics: WillBeProtected=true for next session
+PASS pending changes list populated | count=2
+undo commands: uwfmgr volume unprotect C: ; uwfmgr filter disable
+$ uwfmgr volume unprotect C: -> exit=0 (0) output=统一写入筛选器配置实用工具版本 10.0.26100  | 版权所有 (c) Microsoft Corporation。保留所有权利。  |   | 在系统重新启动后，卷 C: 将不受统一写入筛选器保护。
+$ uwfmgr filter disable -> exit=0 (0) output=统一写入筛选器配置实用工具版本 10.0.26100  | 版权所有 (c) Microsoft Corporation。保留所有权利。  |   | 统一写入筛选器将在系统重新启动后禁用。
+PASS undo-pending commands exit 0
+=== snapshot [after-undo] ===
+Filter: current=False next=False
+Servicing: current=False next=False
+OverlayConfig: curType=0 curMax=1024 nextType=0 nextMax=1024
+OverlayUsage: consumption=0 available=0 warn=512 crit=1024
+Volume: drive='C:' name='Volume{example-volume-guid}' cli='C:' current=False next=False
+Pending(0): 
+PASS no pending changes after undo | count=0
+PASS filter state restored to baseline
+PASS C: back to unprotected/unprotected
+PASS exclusion count restored
+=== snapshot [final] ===
+Filter: current=False next=False
+Servicing: current=False next=False
+OverlayConfig: curType=0 curMax=1024 nextType=0 nextMax=1024
+OverlayUsage: consumption=0 available=0 warn=512 crit=1024
+Volume: drive='C:' name='Volume{example-volume-guid}' cli='C:' current=False next=False
+Pending(0): 
+PASS final: no pending changes
+PASS final: no test exclusions left
+PASS final: no autostart task left
+selftest summary: pass=29 fail=0
+selftest done

@@ -1,0 +1,62 @@
+uitest start 2026-12-19 12:30:59
+scale=2 dpi=192 work={X=0,Y=0,Width=2880,Height=1704}
+bounds={X=1856,Y=408,Width=1000,Height=1276} lamp=red
+captured 01
+captured 02
+captured 03
+captured 04
+captured 05
+captured 06
+toggle-on cmds=uwfmgr filter enable
+toggle-on ok=True pending=1 lampNow=False willBe=True Ccur=True Cnext=True
+captured 07
+undo cmds=uwfmgr filter disable
+undo ok=True pending=0 filterCurrent=False filterNext=False Ccur=True Cnext=True
+captured 08
+autostart=True
+click:主面板/设置齿轮 at(902,82) expect=gear got=gear OK
+click:主面板/页脚自启 at(786,1206) expect=footerAuto got=footerAuto OK
+click:主面板/开关保护 at(500,1068) expect=toggle got=toggle OK
+click:排除清单/返回 at(844,82) expect=back got=back OK
+click:排除清单/页签0 at(170,178) expect=tab0 got=tab0 OK
+click:排除清单/页签1 at(390,178) expect=tab1 got=tab1 OK
+click:排除清单/页签2 at(610,178) expect=tab2 got=tab2 OK
+click:排除清单/页签3 at(830,178) expect=tab3 got=tab3 OK
+click:排除清单/输入框 at(394,462) expect=exclInputBox got=exclInputBox OK
+click:排除清单/添加 at(838,462) expect=addExcl got=addExcl OK
+click:排除清单/快捷0 SKIP（已添加）
+click:排除清单/快捷1 SKIP（已添加）
+click:排除清单/快捷2 at(472,388) expect=quick2 got=quick2 OK
+click:排除清单/删除0 at(864,596) expect=exclRemove:0 got=exclRemove:0 OK
+click:排除清单/删除1 at(864,696) expect=exclRemove:1 got=exclRemove:1 OK
+click:排除清单/删除2 at(864,796) expect=exclRemove:2 got=exclRemove:2 OK
+click:高级/返回 at(844,82) expect=back got=back OK
+click:高级/页签0 at(170,178) expect=tab0 got=tab0 OK
+click:高级/页签1 at(390,178) expect=tab1 got=tab1 OK
+click:高级/页签2 at(610,178) expect=tab2 got=tab2 OK
+click:高级/页签3 at(830,178) expect=tab3 got=tab3 OK
+click:高级/类型内存 at(628,280) expect=typeRam got=typeRam OK
+click:高级/类型磁盘 at(820,280) expect=typeDisk got=typeDisk OK
+click:高级/上限框 at(448,466) expect=numMaxBox got=numMaxBox OK
+click:高级/警告框 at(448,542) expect=numWarnBox got=numWarnBox OK
+click:高级/严重框 at(448,618) expect=numCritBox got=numCritBox OK
+click:高级/应用覆盖层 at(248,770) expect=applyOverlay got=applyOverlay OK
+click:高级/维护模式 at(776,972) expect=servicing got=servicing OK
+click:高级/重置设置 at(776,1196) expect=reset got=reset OK
+click:开机自启/返回 at(844,82) expect=back got=back OK
+click:开机自启/页签0 at(170,178) expect=tab0 got=tab0 OK
+click:开机自启/页签1 at(390,178) expect=tab1 got=tab1 OK
+click:开机自启/页签2 at(610,178) expect=tab2 got=tab2 OK
+click:开机自启/页签3 at(830,178) expect=tab3 got=tab3 OK
+click:开机自启/自启开关 at(268,684) expect=autoToggle got=autoToggle OK
+click:运行日志/返回 at(844,82) expect=back got=back OK
+click:运行日志/页签0 at(170,178) expect=tab0 got=tab0 OK
+click:运行日志/页签1 at(390,178) expect=tab1 got=tab1 OK
+click:运行日志/页签2 at(610,178) expect=tab2 got=tab2 OK
+click:运行日志/页签3 at(830,178) expect=tab3 got=tab3 OK
+click:运行日志/打开日志 at(182,1242) expect=openLog got=openLog OK
+click:运行日志/刷新日志 at(404,1242) expect=refreshLog got=refreshLog OK
+click:对话框/确认 at(756,808) expect=dlgOk got=dlgOk OK
+click:对话框/取消 at(564,808) expect=dlgCancel got=dlgCancel OK
+CLICKAUDIT ok=42 fail=0 skip=2 PASS
+UITEST_OK

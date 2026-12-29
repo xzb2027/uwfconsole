@@ -1,0 +1,20 @@
+# 构建产物（不入库）
+**/bin/
+**/obj/
+**/publish/
+**/publish_test/
+_build/
+dist/
+
+# 杂项
+*.pdb
+*.log
+*.bak
+*.user
+
+# 编辑器 / 系统
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
