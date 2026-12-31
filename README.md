@@ -95,6 +95,10 @@ pwsh -ExecutionPolicy Bypass -File .\build.ps1
 
 工具查找顺序：`-DotnetExe` 参数 → 环境变量 `DOTNET_EXE` → 仓库内 `_work\dotnet\dotnet.exe` → `PATH`。详细说明、手动编译命令、自测入口与踩坑记录见 [编译指南.md](编译指南.md)。
 
+## 维护说明
+
+本项目为个人业余项目，无法及时回复反馈，敬请谅解。
+
 ## 许可证
 
 本项目以 MIT 许可发布，详见 [LICENSE](LICENSE)。第三方组件许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
