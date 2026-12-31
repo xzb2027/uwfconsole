@@ -1,10 +1,27 @@
 # UWF 系统保护控制台（UwfConsole）
 
-针对 **Windows 11 IoT 企业版 LTSC** 的统一写入筛选器（UWF / `uwfmgr`）图形控制台。C# WinForms（.NET 10）原生深色界面，常驻任务栏托盘；支持开机自启（计划任务、最高权限、不弹 UAC）；单文件自包含，不需要另装 .NET 运行时。
+> 给 Windows 11 IoT 企业版 LTSC 用的统一写入筛选器（UWF）图形控制台。
 
-当前版本：**2.2.0** · 许可证：[MIT](LICENSE)
+**[下载最新版](https://github.com/xzb2027/uwfconsole/releases/latest)** · 安装包 `UwfConsoleSetup-v2.2.exe` / 绿色版 `UwfConsole-v2.2.exe`
+
+- **平台**：Windows 11 IoT 企业版 LTSC（需启用 UWF 可选功能）
+- **技术栈**：C# WinForms（.NET 10）自包含单文件
+- **界面**：原生深色面板 + 任务栏托盘 + 开机自启
+- **当前版本**：2.2.0 · **许可证**：[MIT](LICENSE)
 
 ![主面板](UwfConsole/screenshots/01-主面板-未保护.png)
+
+## 这是什么
+
+UWF（统一写入筛选器）能把对 C 盘的写入重定向到覆盖层，重启后丢弃，适合想让系统盘保持干净的场景。UwfConsole 把 `uwfmgr` 的常用操作做成图形面板：查看当前 / 下次会话保护状态、一键开启或关闭保护、管理待重启更改、覆盖层大小与阈值、排除目录、开机自启和运行日志。
+
+## 快速开始
+
+1. 在 [Releases](https://github.com/xzb2027/uwfconsole/releases/latest) 下载安装包（推荐）或单文件绿色版。
+2. 安装向导会检查并启用 Windows 的 UWF 可选功能；如果刚启用组件，先重启一次。
+3. 打开控制台，先设置“开机自启”，再点主面板按钮开启保护；保存后需要重启才会进入保护状态。
+
+> 注意：开启保护后 C 盘改动重启会丢弃；需要更新系统或安装软件时，先关闭保护并重启，或使用服务模式。详细说明见下方“安全语义与已知限制”。
 
 ## 功能
 
