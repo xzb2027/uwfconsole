@@ -5,6 +5,7 @@
 **[下载最新版](https://github.com/xzb2027/uwfconsole/releases/latest)** · 安装包 `UwfConsoleSetup-v2.2.exe` / 绿色版 `UwfConsole-v2.2.exe`
 
 - **平台**：Windows 11 IoT 企业版 LTSC（需启用 UWF 可选功能）
+- **Code signing policy**：[签名政策（CODE_SIGNING_POLICY.md）](CODE_SIGNING_POLICY.md)
 - **技术栈**：C# WinForms（.NET 10）自包含单文件
 - **界面**：原生深色面板 + 任务栏托盘 + 开机自启
 - **当前版本**：2.2.0 · **许可证**：[MIT](LICENSE)
