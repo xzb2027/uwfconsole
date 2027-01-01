@@ -5,7 +5,7 @@
 **[下载最新版](https://github.com/xzb2027/uwfconsole/releases/latest)** · 安装包 `UwfConsoleSetup-v2.2.exe` / 绿色版 `UwfConsole-v2.2.exe`
 
 - **平台**：Windows 11 IoT 企业版 LTSC（需启用 UWF 可选功能）
-- **Code signing policy**：[签名政策（CODE_SIGNING_POLICY.md）](CODE_SIGNING_POLICY.md)
+- **Windows 签名**：当前 Windows 产物未做 Authenticode 代码签名，SmartScreen 可能提示未知发布者。
 - **技术栈**：C# WinForms（.NET 10）自包含单文件
 - **界面**：原生深色面板 + 任务栏托盘 + 开机自启
 - **当前版本**：2.2.0 · **许可证**：[MIT](LICENSE)
@@ -67,7 +67,7 @@ UWF（统一写入筛选器）能把对 C 盘的写入重定向到覆盖层，�
 
 ## 安全语义与已知限制
 
-- 所有修改都通过系统自带的 `uwfmgr.exe` 执行；确认框展示命令，日志保留完整输出，失败时弹窗给出关键报错行。
+- 所有 UWF 保护设置修改都通过系统自带的 `uwfmgr.exe` 执行；确认框展示命令，日志保留完整输出，失败时弹窗给出关键报错行。部分“减少写入”优化项还会调用 `sc.exe`、`powercfg`、`fsutil`、`schtasks` 等系统工具。
 - 不提供自动重启：只有点击“立即重启”并二次确认才执行。
 - 开启 UWF 保护后，C 盘改动重启后丢弃（包括本程序日志与设置项）；程序本体不受影响。**卸载/安装前请先关闭保护并重启**，否则改动会随覆盖层一起回滚。
 - 设置页暂未提供“注册表排除”的编辑入口；可用 `uwfmgr registry` 命令编辑。
